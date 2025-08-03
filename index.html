@@ -1,1 +1,142 @@
-<!-- Placeholder for dashboard UI -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Falcon Signal Bot</title>
+  <style>
+    body {
+      margin: 0;
+      background: #121212;
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+
+    header {
+      padding: 20px;
+      font-size: 26px;
+      background-color: #1f1f1f;
+      box-shadow: 0 0 10px #00ffcc;
+    }
+
+    select, button {
+      margin: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #282c34;
+      color: white;
+    }
+
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #444;
+    }
+
+    th {
+      background-color: #1f1f1f;
+    }
+
+    .loading {
+      color: #00ffcc;
+      font-style: italic;
+    }
+
+    .signal-up {
+      color: #00ff00;
+    }
+
+    .signal-down {
+      color: #ff4444;
+    }
+
+    footer {
+      font-size: 12px;
+      color: #888;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>🦅 Falcon Trading Bot – Live Signal Dashboard</header>
+
+  <div>
+    <select id="market-select">
+      <option value="real">🟢 Real Market</option>
+      <option value="otc">🔴 OTC Market</option>
+    </select>
+
+    <select id="asset-select">
+      <option value="EURUSD">EURUSD</option>
+      <option value="GBPUSD">GBPUSD</option>
+    </select>
+
+    <select id="strategy-select">
+      <option value="ema">EMA</option>
+      <option value="rsi">RSI</option>
+      <option value="volume">Volume</option>
+      <option value="price_action">Price Action</option>
+    </select>
+
+    <button onclick="fetchSignal()">🔁 Generate Signal</button>
+  </div>
+
+  <div id="status" class="loading">⌛ Waiting for signal...</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Asset</th>
+        <th>Strategy</th>
+        <th>Direction</th>
+      </tr>
+    </thead>
+    <tbody id="signal-table">
+      <!-- Signals will appear here -->
+    </tbody>
+  </table>
+
+  <footer>Falcon Bot © 2025 | Developed for Quotex</footer>
+
+  <script>
+    function fetchSignal() {
+      const status = document.getElementById("status");
+      status.innerHTML = "🚀 Generating signal...";
+      status.className = "loading";
+
+      // Simulate loading + update (replace this with actual API call)
+      setTimeout(() => {
+        const table = document.getElementById("signal-table");
+        const now = new Date().toLocaleTimeString();
+        const asset = document.getElementById("asset-select").value;
+        const strategy = document.getElementById("strategy-select").value;
+        const direction = Math.random() > 0.5 ? "⬆️ UP" : "⬇️ DOWN";
+        const className = direction.includes("UP") ? "signal-up" : "signal-down";
+
+        table.innerHTML = `
+          <tr>
+            <td>${now}</td>
+            <td>${asset}</td>
+            <td>${strategy.toUpperCase()}</td>
+            <td class="${className}">${direction}</td>
+          </tr>
+        `;
+
+        status.innerHTML = `✅ Signal generated using ${strategy.toUpperCase()}`;
+      }, 2000);
+    }
+
+    // Auto-refresh every 60s
+    setInterval(fetchSignal, 60000);
+  </script>
+</body>
+</html>
